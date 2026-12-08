@@ -20,13 +20,11 @@ public class StudentController {
         this.repository = repository;
     }
 
-    // GET - Retrieve all students
     @GetMapping
     public List<Student> getAllStudents() {
         return repository.findAll();
     }
 
-    // GET - Retrieve a student by ID
     @GetMapping("/{id}")
     public ResponseEntity<Student> getStudentById(
             @PathVariable Long id) {
@@ -37,17 +35,16 @@ public class StudentController {
                         ResponseEntity.notFound().build());
     }
 
-    // POST - Create a student
     @PostMapping
     public ResponseEntity<Student> createStudent(
             @Valid @RequestBody StudentRequest request) {
 
         Student newStudent = new Student(
-                request.getName(),
-                request.getCourse()
+                request.name(),
+                request.course()
         );
 
-        newStudent.setAddress(request.getAddress());
+        newStudent.setAddress(request.address());
 
         Student savedStudent = repository.save(newStudent);
 
@@ -56,7 +53,6 @@ public class StudentController {
                 .body(savedStudent);
     }
 
-    // PUT - Update a student
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable Long id,
@@ -65,9 +61,9 @@ public class StudentController {
         return repository.findById(id)
                 .map(existingStudent -> {
 
-                    existingStudent.setName(request.getName());
-                    existingStudent.setCourse(request.getCourse());
-                    existingStudent.setAddress(request.getAddress());
+                    existingStudent.setName(request.name());
+                    existingStudent.setCourse(request.course());
+                    existingStudent.setAddress(request.address());
 
                     Student updatedStudent =
                             repository.save(existingStudent);
@@ -78,7 +74,6 @@ public class StudentController {
                         ResponseEntity.notFound().build());
     }
 
-    // DELETE - Delete a student
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(
             @PathVariable Long id) {

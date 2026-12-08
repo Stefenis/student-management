@@ -24,12 +24,11 @@ class StudentManagementApplicationTests {
 
 	private StudentRequest createRequest() {
 
-		StudentRequest request = new StudentRequest();
-
-		request.setName("Test Student");
-		request.setCourse("Cloud Computing");
-
-		return request;
+		return new StudentRequest(
+				"Test Student",
+				"Cloud Computing",
+				"Kandy"
+		);
 	}
 
 	@Test
@@ -63,6 +62,7 @@ class StudentManagementApplicationTests {
 		assertNull(student.getId());
 		assertNull(student.getName());
 		assertNull(student.getCourse());
+		assertNull(student.getAddress());
 	}
 
 	@Test
@@ -70,8 +70,9 @@ class StudentManagementApplicationTests {
 
 		StudentRequest request = createRequest();
 
-		assertEquals("Test Student", request.getName());
-		assertEquals("Cloud Computing", request.getCourse());
+		assertEquals("Test Student", request.name());
+		assertEquals("Cloud Computing", request.course());
+		assertEquals("Kandy", request.address());
 	}
 
 	@Test
@@ -113,6 +114,7 @@ class StudentManagementApplicationTests {
 
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		assertNotNull(response.getBody());
+
 		assertEquals("Test Student",
 				response.getBody().getName());
 	}
@@ -151,6 +153,9 @@ class StudentManagementApplicationTests {
 		assertEquals("Cloud Computing",
 				response.getBody().getCourse());
 
+		assertEquals("Kandy",
+				response.getBody().getAddress());
+
 		verify(repository).save(any(Student.class));
 	}
 
@@ -182,6 +187,9 @@ class StudentManagementApplicationTests {
 
 		assertEquals("Cloud Computing",
 				response.getBody().getCourse());
+
+		assertEquals("Kandy",
+				response.getBody().getAddress());
 
 		verify(repository).save(existingStudent);
 	}
@@ -242,23 +250,17 @@ class StudentManagementApplicationTests {
 	}
 
 	@Test
-	void createStudentWithAddressTest() {
+	void createStudentWithoutAddressTest() {
 
-		StudentRepository repository =
-				mock(StudentRepository.class);
-
-		StudentRequest request = new StudentRequest();
-
-		request.setName("Test Student");
-		request.setCourse("Cloud Computing");
-		request.setAddress("Kandy");
+		StudentRequest request = new StudentRequest(
+				"Test Student",
+				"Cloud Computing",
+				null
+		);
 
 		when(repository.save(any(Student.class)))
 				.thenAnswer(invocation ->
 						invocation.getArgument(0));
-
-		StudentController controller =
-				new StudentController(repository);
 
 		var response = controller.createStudent(request);
 
@@ -266,10 +268,6 @@ class StudentManagementApplicationTests {
 				response.getStatusCode());
 
 		assertNotNull(response.getBody());
-
-		assertEquals("Kandy",
-				response.getBody().getAddress());
-
-		verify(repository).save(any(Student.class));
+		assertNull(response.getBody().getAddress());
 	}
 }
