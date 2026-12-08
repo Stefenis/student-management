@@ -1,6 +1,6 @@
-
 package com.ousl.student_management.controller;
 
+import com.ousl.student_management.dto.StudentRequest;
 import com.ousl.student_management.entity.Student;
 import com.ousl.student_management.repository.StudentRepository;
 import jakarta.validation.Valid;
@@ -40,11 +40,11 @@ public class StudentController {
     // POST - Create a student
     @PostMapping
     public ResponseEntity<Student> createStudent(
-            @Valid @RequestBody Student student) {
+            @Valid @RequestBody StudentRequest request) {
 
         Student newStudent = new Student(
-                student.getName(),
-                student.getCourse()
+                request.getName(),
+                request.getCourse()
         );
 
         Student savedStudent = repository.save(newStudent);
@@ -58,13 +58,13 @@ public class StudentController {
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable Long id,
-            @Valid @RequestBody Student student) {
+            @Valid @RequestBody StudentRequest request) {
 
         return repository.findById(id)
                 .map(existingStudent -> {
 
-                    existingStudent.setName(student.getName());
-                    existingStudent.setCourse(student.getCourse());
+                    existingStudent.setName(request.getName());
+                    existingStudent.setCourse(request.getCourse());
 
                     Student updatedStudent =
                             repository.save(existingStudent);
@@ -89,4 +89,3 @@ public class StudentController {
         return ResponseEntity.noContent().build();
     }
 }
-
