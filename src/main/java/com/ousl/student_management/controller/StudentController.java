@@ -47,6 +47,8 @@ public class StudentController {
                 request.getCourse()
         );
 
+        newStudent.setAddress(request.getAddress());
+
         Student savedStudent = repository.save(newStudent);
 
         return ResponseEntity
@@ -65,6 +67,7 @@ public class StudentController {
 
                     existingStudent.setName(request.getName());
                     existingStudent.setCourse(request.getCourse());
+                    existingStudent.setAddress(request.getAddress());
 
                     Student updatedStudent =
                             repository.save(existingStudent);

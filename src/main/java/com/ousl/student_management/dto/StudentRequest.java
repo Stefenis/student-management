@@ -13,6 +13,9 @@ public class StudentRequest {
     @Size(max = 100)
     private String course;
 
+    @Size(max = 200)
+    private String address;
+
     public StudentRequest() {
     }
 
@@ -30,5 +33,13 @@ public class StudentRequest {
 
     public void setCourse(String course) {
         this.course = course;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 }

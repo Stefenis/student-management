@@ -229,4 +229,47 @@ class StudentManagementApplicationTests {
 
 		verify(repository, never()).deleteById(1L);
 	}
+
+	@Test
+	void studentAddressTest() {
+
+		Student student = new Student(
+				"Test Student", "Cloud Computing");
+
+		student.setAddress("Kandy");
+
+		assertEquals("Kandy", student.getAddress());
+	}
+
+	@Test
+	void createStudentWithAddressTest() {
+
+		StudentRepository repository =
+				mock(StudentRepository.class);
+
+		StudentRequest request = new StudentRequest();
+
+		request.setName("Test Student");
+		request.setCourse("Cloud Computing");
+		request.setAddress("Kandy");
+
+		when(repository.save(any(Student.class)))
+				.thenAnswer(invocation ->
+						invocation.getArgument(0));
+
+		StudentController controller =
+				new StudentController(repository);
+
+		var response = controller.createStudent(request);
+
+		assertEquals(HttpStatus.CREATED,
+				response.getStatusCode());
+
+		assertNotNull(response.getBody());
+
+		assertEquals("Kandy",
+				response.getBody().getAddress());
+
+		verify(repository).save(any(Student.class));
+	}
 }

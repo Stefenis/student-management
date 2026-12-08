@@ -22,6 +22,10 @@ public class Student {
     @Column(nullable = false, length = 100)
     private String course;
 
+    @Size(max = 200)
+    @Column(length = 200)
+    private String address;
+
     public Student() {
     }
 
@@ -48,5 +52,13 @@ public class Student {
 
     public void setCourse(String course) {
         this.course = course;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 }
