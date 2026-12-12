@@ -13,13 +13,19 @@ FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
+# Patch vulnerable operating system packages
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+       libc-bin libc-gconv-modules-extra libc6 locales \
+    && rm -rf /var/lib/apt/lists/*
 
 # Create an unprivileged application user
 RUN groupadd --gid 10001 appuser \
     && useradd --uid 10001 --gid 10001 \
        --create-home --no-log-init \
        --shell /usr/sbin/nologin appuser
+
+COPY --from=build /app/target/*.jar app.jar
 
 # Run application as non-root
 USER 10001:10001
